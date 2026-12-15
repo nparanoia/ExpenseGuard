@@ -1,0 +1,43 @@
+services:
+  enterprise:
+    build: .
+    command: python -m uvicorn backend.enterprise.app:app --host 0.0.0.0 --port 8002
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env.example
+    environment:
+      ENTERPRISE_JWT_SECRET: ${ENTERPRISE_JWT_SECRET:-dev-enterprise-jwt-secret-32b}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/api/health', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - enterprise-data:/app/data
+
+  personal:
+    build: .
+    command: python -m uvicorn backend.personal.app:app --host 0.0.0.0 --port 8010
+    ports:
+      - "8010:8010"
+    env_file:
+      - .env.example
+    environment:
+      ENTERPRISE_BASE_URL: http://enterprise:8002
+      PERSONAL_JWT_SECRET: ${PERSONAL_JWT_SECRET:-dev-personal-jwt-secret-32b}
+      ALLOW_PRIVATE_ENTERPRISE_URL: "1"
+    depends_on:
+      enterprise:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/api/health', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - personal-data:/app/data
+
+volumes:
+  enterprise-data:
+  personal-data:

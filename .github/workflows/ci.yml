@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install ruff mypy
+      - name: Lint and type check
+        run: |
+          ruff check backend tests
+          python -m mypy --follow-imports=skip backend
+      - name: Unit and API tests
+        run: python -m pytest -q
+      - name: Offline risk benchmark smoke
+        run: python evals/eval_risk_benchmark.py --mock --no-save
+      - name: Dataset coverage & rule eval (if local datasets present)
+        run: |
+          if [ -f evals/datasets/main.jsonl ]; then
+            python evals/check_coverage.py
+            python evals/run_poc.py
+          fi
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build enterprise frontend
+        working-directory: frontend/enterprise
+        run: |
+          npm install
+          npx tsc --noEmit
+          npm run build
+      - name: Build personal frontend
+        working-directory: frontend/personal
+        run: |
+          npm install
+          npx tsc --noEmit
+          npm run build

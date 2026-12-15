@@ -1,0 +1,662 @@
+{
+  "as_of": "2026-03-20",
+  "company_name": "澄川科技",
+  "currency": "CNY",
+  "delegates": {
+    "finance": "E003",
+    "finance_delegate": "E004",
+    "level1": "E002"
+  },
+  "departments": [
+    {
+      "id": "D-EXEC",
+      "name": "管理层"
+    },
+    {
+      "id": "D-FIN",
+      "name": "财务部"
+    },
+    {
+      "id": "D-RD",
+      "name": "研发部"
+    },
+    {
+      "id": "D-SALES",
+      "name": "销售部"
+    },
+    {
+      "id": "D-ADMIN",
+      "name": "行政部"
+    }
+  ],
+  "employees": [
+    {
+      "base_city": "上海",
+      "department_id": "D-EXEC",
+      "department_name": "管理层",
+      "email": "e001@example.com",
+      "id": "E001",
+      "manager_id": null,
+      "name": "顾承安",
+      "rank": "总监",
+      "title": "总经理"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-EXEC",
+      "department_name": "管理层",
+      "email": "e002@example.com",
+      "id": "E002",
+      "manager_id": "E001",
+      "name": "沈昭宁",
+      "rank": "总监",
+      "title": "副总经理"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-FIN",
+      "department_name": "财务部",
+      "email": "e003@example.com",
+      "id": "E003",
+      "manager_id": "E001",
+      "name": "韩述",
+      "rank": "经理",
+      "title": "财务负责人"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-FIN",
+      "department_name": "财务部",
+      "email": "e004@example.com",
+      "id": "E004",
+      "manager_id": "E001",
+      "name": "乔明澈",
+      "rank": "主管",
+      "title": "财务审核专员"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e010@example.com",
+      "id": "E010",
+      "manager_id": "E001",
+      "name": "周衡",
+      "rank": "经理",
+      "title": "研发经理"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e011@example.com",
+      "id": "E011",
+      "manager_id": "E010",
+      "name": "宋迟",
+      "rank": "主管",
+      "title": "研发主管"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e012@example.com",
+      "id": "E012",
+      "manager_id": "E010",
+      "name": "林深时",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e013@example.com",
+      "id": "E013",
+      "manager_id": "E010",
+      "name": "许知年",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e014@example.com",
+      "id": "E014",
+      "manager_id": "E010",
+      "name": "何清越",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e015@example.com",
+      "id": "E015",
+      "manager_id": "E010",
+      "name": "江采萍",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e016@example.com",
+      "id": "E016",
+      "manager_id": "E010",
+      "name": "吴石页",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e017@example.com",
+      "id": "E017",
+      "manager_id": "E010",
+      "name": "郑明川",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e018@example.com",
+      "id": "E018",
+      "manager_id": "E010",
+      "name": "冯晚舟",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e019@example.com",
+      "id": "E019",
+      "manager_id": "E010",
+      "name": "陈南风",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e020@example.com",
+      "id": "E020",
+      "manager_id": "E001",
+      "name": "许南乔",
+      "rank": "经理",
+      "title": "销售经理"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e021@example.com",
+      "id": "E021",
+      "manager_id": "E020",
+      "name": "唐见山",
+      "rank": "主管",
+      "title": "销售主管"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e022@example.com",
+      "id": "E022",
+      "manager_id": "E020",
+      "name": "曹明野",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e023@example.com",
+      "id": "E023",
+      "manager_id": "E020",
+      "name": "丁西洲",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e024@example.com",
+      "id": "E024",
+      "manager_id": "E020",
+      "name": "沈小满",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e025@example.com",
+      "id": "E025",
+      "manager_id": "E020",
+      "name": "韩听澜",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e026@example.com",
+      "id": "E026",
+      "manager_id": "E020",
+      "name": "杨晚白",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e027@example.com",
+      "id": "E027",
+      "manager_id": "E020",
+      "name": "朱清和",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e028@example.com",
+      "id": "E028",
+      "manager_id": "E020",
+      "name": "秦川宁",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e029@example.com",
+      "id": "E029",
+      "manager_id": "E020",
+      "name": "尤星迟",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e030@example.com",
+      "id": "E030",
+      "manager_id": "E020",
+      "name": "许纸年",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e031@example.com",
+      "id": "E031",
+      "manager_id": "E020",
+      "name": "吕南风",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e032@example.com",
+      "id": "E032",
+      "manager_id": "E020",
+      "name": "施晚舟",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-SALES",
+      "department_name": "销售部",
+      "email": "e033@example.com",
+      "id": "E033",
+      "manager_id": "E020",
+      "name": "孔见鹿",
+      "rank": "员工",
+      "title": "销售"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-FIN",
+      "department_name": "财务部",
+      "email": "e034@example.com",
+      "id": "E034",
+      "manager_id": "E003",
+      "name": "苏小满",
+      "rank": "员工",
+      "title": "会计"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-FIN",
+      "department_name": "财务部",
+      "email": "e035@example.com",
+      "id": "E035",
+      "manager_id": "E003",
+      "name": "陈见鹿",
+      "rank": "员工",
+      "title": "会计"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-FIN",
+      "department_name": "财务部",
+      "email": "e036@example.com",
+      "id": "E036",
+      "manager_id": "E003",
+      "name": "周晚宁",
+      "rank": "员工",
+      "title": "会计"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-FIN",
+      "department_name": "财务部",
+      "email": "e037@example.com",
+      "id": "E037",
+      "manager_id": "E003",
+      "name": "吴清和",
+      "rank": "员工",
+      "title": "会计"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-FIN",
+      "department_name": "财务部",
+      "email": "e038@example.com",
+      "id": "E038",
+      "manager_id": "E003",
+      "name": "郑南星",
+      "rank": "员工",
+      "title": "会计"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-FIN",
+      "department_name": "财务部",
+      "email": "e039@example.com",
+      "id": "E039",
+      "manager_id": "E003",
+      "name": "冯纸年",
+      "rank": "员工",
+      "title": "会计"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-ADMIN",
+      "department_name": "行政部",
+      "email": "e040@example.com",
+      "id": "E040",
+      "manager_id": "E001",
+      "name": "裴清让",
+      "rank": "经理",
+      "title": "行政经理"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-ADMIN",
+      "department_name": "行政部",
+      "email": "e041@example.com",
+      "id": "E041",
+      "manager_id": "E040",
+      "name": "江晚吟",
+      "rank": "主管",
+      "title": "行政主管"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-ADMIN",
+      "department_name": "行政部",
+      "email": "e042@example.com",
+      "id": "E042",
+      "manager_id": "E040",
+      "name": "严清越",
+      "rank": "员工",
+      "title": "行政专员"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-ADMIN",
+      "department_name": "行政部",
+      "email": "e043@example.com",
+      "id": "E043",
+      "manager_id": "E040",
+      "name": "华明川",
+      "rank": "员工",
+      "title": "行政专员"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-ADMIN",
+      "department_name": "行政部",
+      "email": "e044@example.com",
+      "id": "E044",
+      "manager_id": "E040",
+      "name": "金采萍",
+      "rank": "员工",
+      "title": "行政专员"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-ADMIN",
+      "department_name": "行政部",
+      "email": "e045@example.com",
+      "id": "E045",
+      "manager_id": "E040",
+      "name": "魏石页",
+      "rank": "员工",
+      "title": "行政专员"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-ADMIN",
+      "department_name": "行政部",
+      "email": "e046@example.com",
+      "id": "E046",
+      "manager_id": "E040",
+      "name": "陶南星",
+      "rank": "员工",
+      "title": "行政专员"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-ADMIN",
+      "department_name": "行政部",
+      "email": "e047@example.com",
+      "id": "E047",
+      "manager_id": "E040",
+      "name": "姜纸年",
+      "rank": "员工",
+      "title": "行政专员"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-EXEC",
+      "department_name": "管理层",
+      "email": "e048@example.com",
+      "id": "E048",
+      "manager_id": "E002",
+      "name": "梁知夏",
+      "rank": "主管",
+      "title": "经营助理"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-EXEC",
+      "department_name": "管理层",
+      "email": "e049@example.com",
+      "id": "E049",
+      "manager_id": "E002",
+      "name": "叶晚晴",
+      "rank": "主管",
+      "title": "总经理助理"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e052@example.com",
+      "id": "E052",
+      "manager_id": "E010",
+      "name": "苏见川",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e053@example.com",
+      "id": "E053",
+      "manager_id": "E010",
+      "name": "李听白",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e054@example.com",
+      "id": "E054",
+      "manager_id": "E010",
+      "name": "张晚来",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e055@example.com",
+      "id": "E055",
+      "manager_id": "E010",
+      "name": "钱远山",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e056@example.com",
+      "id": "E056",
+      "manager_id": "E010",
+      "name": "孙纸短",
+      "rank": "员工",
+      "title": "工程师"
+    },
+    {
+      "base_city": "上海",
+      "department_id": "D-RD",
+      "department_name": "研发部",
+      "email": "e057@example.com",
+      "id": "E057",
+      "manager_id": "E010",
+      "name": "朱星河",
+      "rank": "员工",
+      "title": "工程师"
+    }
+  ],
+  "forbidden": [
+    {
+      "category": "招待",
+      "rank": "员工"
+    }
+  ],
+  "no_invoice": {
+    "主管": {
+      "annual": "3000.00",
+      "single": "150.00"
+    },
+    "员工": {
+      "annual": "2000.00",
+      "single": "100.00"
+    },
+    "总监": {
+      "annual": "8000.00",
+      "single": "300.00"
+    },
+    "经理": {
+      "annual": "5000.00",
+      "single": "200.00"
+    }
+  },
+  "rules": {
+    "hugging_min_history": 3,
+    "hugging_ratio": "0.90",
+    "investigation_threshold": "2000.00",
+    "no_invoice_frequency_at": 4,
+    "pattern_window_days": 90,
+    "similarity_medium_at": "0.90",
+    "split_min_count": 3,
+    "split_min_ratio": "0.50",
+    "split_window_hours": 48,
+    "unit": {
+      "交通": "每天",
+      "住宿": "每晚",
+      "其他": "每单",
+      "办公": "每单",
+      "招待": "每次",
+      "餐饮": "每人每天"
+    }
+  },
+  "schema_version": "1.0",
+  "standards": {
+    "主管": {
+      "交通": "200.00",
+      "住宿": "550.00",
+      "其他": "500.00",
+      "办公": "2000.00",
+      "招待": "800.00",
+      "餐饮": "120.00"
+    },
+    "员工": {
+      "交通": "150.00",
+      "住宿": "400.00",
+      "其他": "500.00",
+      "办公": "2000.00",
+      "招待": null,
+      "餐饮": "100.00"
+    },
+    "总监": {
+      "交通": "400.00",
+      "住宿": "900.00",
+      "其他": "1000.00",
+      "办公": "5000.00",
+      "招待": "3000.00",
+      "餐饮": "200.00"
+    },
+    "经理": {
+      "交通": "300.00",
+      "住宿": "700.00",
+      "其他": "800.00",
+      "办公": "3000.00",
+      "招待": "1500.00",
+      "餐饮": "150.00"
+    }
+  }
+}
