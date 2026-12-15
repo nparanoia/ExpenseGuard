@@ -75,7 +75,7 @@ python -m uvicorn backend.enterprise.app:app --host 127.0.0.1 --port 8002
 python -m uvicorn backend.personal.app:app --host 127.0.0.1 --port 8010
 ```
 
-> 仓库内已包含预构建 SPA 静态产物；修改前端后可在 `frontend/enterprise` 与 `frontend/personal` 下执行 `npm install && npm run build`。
+> 首次本地源码启动前端页面前，请先在 `frontend/enterprise` 与 `frontend/personal` 下执行 `npm install && npm run build`（使用下方 Docker Compose 启动则会自动构建前端）。
 
 ### 2. 多容器生产形态启动（PostgreSQL + Redis + RustFS S3 + 独立 Worker）
 
