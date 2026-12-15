@@ -34,7 +34,7 @@ def _default_resolver(hostname: str, port: int):
     return socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
 
 
-def _check_ip(ip_obj: ipaddress._BaseAddress, *, allow_private: bool) -> None:
+def _check_ip(ip_obj: ipaddress.IPv4Address | ipaddress.IPv6Address, *, allow_private: bool) -> None:
     if ip_obj.is_link_local:
         raise SSRFError("禁止访问链路本地地址")
     if not allow_private and (

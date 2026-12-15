@@ -156,11 +156,13 @@ def layer1_rule(case: dict, company: dict) -> str | None:
     for line in claim["lines"]:
         voucher = line.get("primary_voucher") or {}
         number = voucher.get("invoice_number")
-        key = (voucher.get("invoice_code"), number)
-        if number and (key in occupied or key in seen_in_claim):
+        if not number:
+            continue
+        code_val = voucher.get("invoice_code")
+        inv_key: tuple[str | None, str] = (str(code_val) if code_val is not None else None, str(number))
+        if inv_key in occupied or inv_key in seen_in_claim:
             return "duplicate_invoice"
-        if number:
-            seen_in_claim.add(key)
+        seen_in_claim.add(inv_key)
 
     for line in claim["lines"]:
         voucher = line.get("primary_voucher") or {}
@@ -202,7 +204,7 @@ def layer1_rule(case: dict, company: dict) -> str | None:
     daily_keys: set[tuple[str, str]] = set()
     daily_totals: dict[tuple[str, str], Decimal] = {}
     for line in claim["lines"]:
-        category = line.get("category") or ""
+        category = str(line.get("category") or "")
         standard = standards.get(category)
         if standard is None or not category:
             continue
@@ -213,23 +215,23 @@ def layer1_rule(case: dict, company: dict) -> str | None:
         if unit > as_decimal(standard):
             return "over_standard"
         if category in PER_DAY_CATEGORIES and line.get("spent_date"):
-            key = (str(line["spent_date"])[:10], category)
-            daily_keys.add(key)
-            daily_totals[key] = daily_totals.get(key, Decimal("0")) + unit
+            day_key = (str(line["spent_date"])[:10], category)
+            daily_keys.add(day_key)
+            daily_totals[day_key] = daily_totals.get(day_key, Decimal("0")) + unit
     if daily_keys:
         for item in case["context"]["history"]:
-            category = item.get("category") or ""
+            category = str(item.get("category") or "")
             if item.get("status") not in OCCUPYING or category not in PER_DAY_CATEGORIES:
                 continue
             if not item.get("spent_date"):
                 continue
-            key = (str(item["spent_date"])[:10], category)
-            if key not in daily_keys:
+            hist_key = (str(item["spent_date"])[:10], category)
+            if hist_key not in daily_keys:
                 continue
             item_qty = as_decimal(item.get("quantity") or 1)
             if item_qty <= 0:
                 continue
-            daily_totals[key] = daily_totals.get(key, Decimal("0")) + as_decimal(item["amount"]) / item_qty
+            daily_totals[hist_key] = daily_totals.get(hist_key, Decimal("0")) + as_decimal(item["amount"]) / item_qty
         for (_day, category), total in daily_totals.items():
             standard = standards.get(category)
             if standard is not None and total > as_decimal(standard):
