@@ -13,6 +13,8 @@
 
 ## 演示视频
 
+https://github.com/user-attachments/assets/f48c1064-1952-4f55-8de5-8ef5fd44c04f
+
 演示流程：**个人隐私账本上传数电 XML 票据并受控上报** → **企业端跨城单异步 Multi-Agent 调查与 Critic 复核轨迹** → **经理审批与财务看板 AI 经营分析** → **T+1 离线批量审计与 Hybrid RAG 制度表格问答**。
 
 ## 系统架构
