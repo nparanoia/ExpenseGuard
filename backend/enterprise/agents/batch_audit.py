@@ -24,6 +24,21 @@ from backend.shared.money import format_yuan
 from backend.shared.redact import redact_text
 
 _SEVERITY_ORDER = {"high": 2, "medium": 1, "low": 0}
+_STATUS_ZH: dict[str, str] = {
+    "draft": "草稿",
+    "checking": "风控检查中",
+    "need_info": "待补充",
+    "mgr_review": "待经理审批",
+    "fin_review": "待财务审核",
+    "approved": "已通过",
+    "rejected": "已驳回",
+    "archived": "已归档",
+}
+_RISK_ZH: dict[str, str] = {
+    "low": "低风险",
+    "medium": "中风险",
+    "high": "高风险",
+}
 
 
 class AuditFindingItem(BaseModel):
@@ -68,7 +83,9 @@ def _compact_claim_record(claim: Claim, people: dict, spend_dates: list[str]) ->
         "department_id": str(person.get("department_id") or "UNASSIGNED"),
         "department_name": str(person.get("department_name") or "未分配"),
         "status": claim.status,
+        "status_label": _STATUS_ZH.get(str(claim.status), str(claim.status)),
         "risk": claim.risk or "low",
+        "risk_label": _RISK_ZH.get(str(claim.risk or "low"), "未分级"),
         "trust": _claim_trust(claim),
         "no_invoice": bool(claim.no_invoice),
         "total_fen": int(claim.total_fen or 0),
@@ -315,8 +332,11 @@ async def _run_slice_agent(slice_obj: dict, company: dict) -> SliceFindingsOutpu
         name=f"slice_{slice_obj['slice_id'].replace(':', '_')}",
         system_prompt=(
             "你是企业离线内审专项子 Agent。请先调用 inspect_slice_claims 分析你负责切片里的异常模式"
-            "（同商户多人聚簇、高风险/无票集中、可疑大额或跨城矛盾），只输出有实证的线索，"
-            "claim_ids 必须严格来自返回切片中真实存在的 id。"
+            "（同商户多人聚簇、高风险/无票集中、可疑大额或跨城矛盾），只输出有实证的线索；"
+            "description 中必须使用自然中文状态与风险表述（优先使用 status_label / risk_label，"
+            "严禁输出 need_info、mgr_review、fin_review、risk=low 等内部英文枚举），"
+            "正文中不要堆砌 36 位完整 UUID（可用员工/金额/事由或 #前8位指代），"
+            "claim_ids 字段必须严格填入返回切片中真实存在的完整 id。"
         ),
         model=model,
         toolkit=Toolkit(tools=tools),
@@ -343,7 +363,10 @@ async def _run_synthesis_agent(findings: list[dict], meta: dict) -> SynthesisOut
         name="audit_synthesizer",
         system_prompt=(
             "你是月度内审汇总 Agent。请合并各分片子 Agent 上报的审计线索并去重，"
-            "撰写一段简明扼要的《离线批量审计总览》summary，保留并不得编造任何 claim_ids。"
+            "撰写一段简明扼要的《离线批量审计总览》summary；"
+            "summary 和 description 中必须使用自然中文状态与风险表述，"
+            "严禁输出 need_info、mgr_review、fin_review、risk=low 等内部英文枚举或 36 位完整 UUID，"
+            "claim_ids 字段则必须保留完整真实单号且不得编造。"
         ),
         model=model,
         react_config=ReActConfig(max_iters=2),

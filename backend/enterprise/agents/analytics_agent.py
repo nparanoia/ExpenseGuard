@@ -22,6 +22,22 @@ from backend.shared.circuit_breaker import CircuitBreaker, CircuitOpenError, llm
 from backend.shared.metrics import METRICS
 from backend.shared.redact import redact_obj, redact_text
 
+_STATUS_ZH: dict[str, str] = {
+    "draft": "草稿",
+    "checking": "风控检查中",
+    "need_info": "待补充",
+    "mgr_review": "待经理审批",
+    "fin_review": "待财务审核",
+    "approved": "已通过",
+    "rejected": "已驳回",
+    "archived": "已归档",
+}
+_RISK_ZH: dict[str, str] = {
+    "low": "低风险",
+    "medium": "中风险",
+    "high": "高风险",
+}
+
 
 class AnalyticsReport(BaseModel):
     answer: str = Field(description="基于工具返回数据的财务/团队分析结论，必须使用中文")
@@ -47,7 +63,9 @@ def _fallback_answer(summary: dict, claims: list[dict], *, question: str, month:
         dept_desc = "、".join(f"{r['name']} ¥{r['amount']}" for r in dept_top)
         parts.append(f"部门支出前三为：{dept_desc}。")
     if high_risk:
-        parts.append(f"检索到 {len(high_risk)} 笔高风险单据需重点复核（如 {high_risk[0]['id']} · ¥{high_risk[0]['total']}）。")
+        parts.append(
+            f"检索到 {len(high_risk)} 笔高风险单据需重点复核（如 #{str(high_risk[0]['id'])[:8]} · ¥{high_risk[0]['total']}）。"
+        )
 
     highlights: list[str] = []
     if cat_top:
@@ -263,7 +281,9 @@ def ask_finance_analytics(
                         "department_name": row.get("department_name", ""),
                         "total": row["total"],
                         "status": row["status"],
+                        "status_label": _STATUS_ZH.get(str(row["status"]), str(row["status"])),
                         "risk": row.get("risk"),
+                        "risk_label": _RISK_ZH.get(str(row.get("risk") or ""), "未分级"),
                         "reason": row.get("reason", ""),
                         "created_at": str(row.get("created_at") or "")[:10],
                     }
@@ -306,7 +326,10 @@ def ask_finance_analytics(
             system_prompt=(
                 "你是企业财务经营分析助手。支持基于 conversation_summary 与 recent_history 理解多轮追问"
                 "（如‘那个部门/这几张单子/原因是什么’），但所有金额、单据状态与占比必须重新调用只读工具获取准确数据后再回答，"
-                "严禁沿用旧猜测或编造数字；cited_claim_ids 只能填入 search_company_claims 真实返回过的单号 id。"
+                "严禁沿用旧猜测或编造数字；answer 中必须使用自然中文状态与风险表述（优先使用 status_label / risk_label，"
+                "严禁输出 fin_review、mgr_review、need_info、risk=low 等内部英文枚举）；"
+                "正文中不要堆砌 36 位完整 UUID（可按员工/金额/事由或短号如 #前8位指代），"
+                "cited_claim_ids 字段则必须填入 search_company_claims 真实返回过的完整单号 id。"
             ),
             model=model,
             toolkit=Toolkit(tools=tools),
