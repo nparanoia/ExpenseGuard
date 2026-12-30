@@ -13,13 +13,7 @@
 
 ## 演示视频
 
-> 完整交互录屏待补充（录制后上传至 GitHub 附件，将生成的 `https://github.com/user-attachments/assets/...` 链接单独一行粘贴到此处，即可直接渲染为可点击播放的原生 HTML5 视频，不占用仓库体积）。
-
-演示流程：**个人隐私账本上传票据并受控上报** → **企业端 SSE 实时调查与工具调用轨迹** → **经理 / 财务审批与职责分离** → **财务看板 AI 经营分析与 T+1 离线批量审计** → **Hybrid RAG 制度问答**。
-
-<!-- 录制完成后，将下方占位注释替换为单独一行的 GitHub 原生视频 URL：
-https://github.com/user-attachments/assets/YOUR_VIDEO_ID
--->
+演示流程：**个人隐私账本上传数电 XML 票据并受控上报** → **企业端跨城单异步 Multi-Agent 调查与 Critic 复核轨迹** → **经理审批与财务看板 AI 经营分析** → **T+1 离线批量审计与 Hybrid RAG 制度表格问答**。
 
 ## 系统架构
 
