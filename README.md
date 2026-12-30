@@ -24,11 +24,7 @@ https://github.com/user-attachments/assets/YOUR_VIDEO_ID
 ## 系统架构
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.svg" />
-    <img src="assets/architecture-light.svg" alt="ExpenseGuard 系统架构图" width="100%" />
-  </picture>
+  <img src="assets/architecture.svg" alt="ExpenseGuard 系统架构图" width="100%" />
 </p>
 
 ## 核心设计
