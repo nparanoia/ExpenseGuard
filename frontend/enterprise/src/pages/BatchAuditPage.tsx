@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Play, RefreshCw, ShieldAlert } from "lucide-react";
 import { apiFetch } from "../api/client";
+import { MarkdownText } from "../components/MarkdownText";
 import type { BatchAuditReport, SpendSummary } from "../types";
 
 interface Props {
@@ -133,7 +134,9 @@ export function BatchAuditPage({ onOpenDetail }: Props) {
                 </h3>
                 <span className="muted">触发人：{selected.triggered_by}</span>
               </div>
-              <p style={{ marginTop: 10, lineHeight: 1.6 }}>{selected.summary}</p>
+              <div style={{ marginTop: 10 }}>
+                <MarkdownText text={selected.summary} />
+              </div>
 
               <h4>并行分片子 Agent 状态（{selected.slices.length} 个分片）</h4>
               <div className="demo-grid" style={{ marginBottom: 12 }}>
@@ -174,7 +177,7 @@ export function BatchAuditPage({ onOpenDetail }: Props) {
                         <strong>涉案 ¥ {f.involved_amount}</strong>
                       </div>
                       <div className="tl-body muted" style={{ marginTop: 4 }}>
-                        {f.description}
+                        <MarkdownText text={f.description} />
                       </div>
                       <div className="pill-row" style={{ marginTop: 8 }}>
                         {f.claim_ids.map((cid) => (

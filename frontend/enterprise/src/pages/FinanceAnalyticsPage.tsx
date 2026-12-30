@@ -16,6 +16,7 @@ import {
   YAxis,
 } from "recharts";
 import { apiFetch } from "../api/client";
+import { MarkdownText } from "../components/MarkdownText";
 import type { ExportResult, SpendSummary } from "../types";
 
 const PIE_COLORS = ["#0f6b47", "#2b6cb0", "#d97706", "#805ad5", "#0891b2", "#64748b"];
@@ -118,7 +119,16 @@ function FinanceCopilotCard({
         </div>
       )}
       {turns.length > 0 && (
-        <div style={{ display: "grid", gap: 10, marginBottom: 10 }}>
+        <div
+          style={{
+            display: "grid",
+            gap: 10,
+            marginBottom: 10,
+            maxHeight: 420,
+            overflowY: "auto",
+            paddingRight: 4,
+          }}
+        >
           {turns.map((turn, idx) => (
             <div
               key={idx}
@@ -132,7 +142,11 @@ function FinanceCopilotCard({
               <div className="muted" style={{ fontSize: "0.78rem", marginBottom: 4 }}>
                 {turn.role === "user" ? "提问" : `AI 分析（${turn.answer?.model || "assistant"}）`}
               </div>
-              <p style={{ margin: 0, lineHeight: 1.6 }}>{turn.content}</p>
+              {turn.role === "assistant" ? (
+                <MarkdownText text={turn.content} />
+              ) : (
+                <p style={{ margin: 0, lineHeight: 1.6 }}>{turn.content}</p>
+              )}
               {turn.answer && (
                 <div style={{ marginTop: 8 }}>
                   {turn.answer.highlights.length > 0 && (
@@ -466,19 +480,6 @@ export function FinanceAnalyticsPage({
         </div>
       </div>
 
-      <FinanceCopilotCard
-        turns={chatTurns}
-        question={aiQuestion}
-        busy={aiBusy}
-        error={aiError}
-        showTrace={showAiTrace}
-        onQuestionChange={setAiQuestion}
-        onAsk={(preset) => void handleAskAi(preset)}
-        onReset={handleResetAi}
-        onToggleTrace={() => setShowAiTrace((prev) => !prev)}
-        onOpenDetail={onOpenDetail}
-      />
-
       {error && <div className="error-box">{error}</div>}
 
       <div className="kpi-grid">
@@ -504,6 +505,19 @@ export function FinanceAnalyticsPage({
           </div>
         </div>
       </div>
+
+      <FinanceCopilotCard
+        turns={chatTurns}
+        question={aiQuestion}
+        busy={aiBusy}
+        error={aiError}
+        showTrace={showAiTrace}
+        onQuestionChange={setAiQuestion}
+        onAsk={(preset) => void handleAskAi(preset)}
+        onReset={handleResetAi}
+        onToggleTrace={() => setShowAiTrace((prev) => !prev)}
+        onOpenDetail={onOpenDetail}
+      />
 
       <div className="card">
         <h3 style={{ marginTop: 0 }}>每月开销趋势观测（元）</h3>

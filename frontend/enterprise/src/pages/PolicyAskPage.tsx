@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { HelpCircle, Send } from "lucide-react";
 import { apiFetch } from "../api/client";
+import { MarkdownText } from "../components/MarkdownText";
 import type { PolicyCitation } from "../types";
 
 const PRESETS = [
@@ -71,7 +72,11 @@ export function PolicyAskPage() {
             <Send size={15} /> {loading ? "查询中…" : "查询制度"}
           </button>
         </div>
-        {answer && <div className="info-box">{answer}</div>}
+        {answer && (
+          <div className="info-box rich">
+            <MarkdownText text={answer} humanize={false} />
+          </div>
+        )}
         {citations.length > 0 && (
           <div style={{ marginTop: 12, borderTop: "1px solid var(--border)", paddingTop: 10 }}>
             <div className="claim-item-top" style={{ marginBottom: 8 }}>
@@ -86,8 +91,8 @@ export function PolicyAskPage() {
                     RRF {cit.rrf_score.toFixed(4)} · BM25 {cit.bm25_score.toFixed(2)} · 向量 {cit.dense_score.toFixed(2)}
                   </span>
                 </div>
-                <div className="tl-body muted" style={{ whiteSpace: "pre-wrap" }}>
-                  {cit.excerpt}
+                <div className="tl-body muted">
+                  <MarkdownText text={cit.excerpt} humanize={false} />
                 </div>
               </div>
             ))}

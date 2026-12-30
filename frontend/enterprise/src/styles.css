@@ -6,6 +6,9 @@
   --line: #dfe7e3;
   --emerald: #0f6b47;
   --emerald-hover: #0b5538;
+  --brand: var(--emerald);
+  --brand-soft: var(--ok-bg);
+  --border: var(--line);
   --sidebar: #0d2f24;
   --sidebar-ink: #e5f3ec;
   --warn-bg: #fff3e3;
@@ -336,7 +339,8 @@ button {
   color: var(--warn-ink);
 }
 
-.pill.bad {
+.pill.bad,
+.pill.danger {
   background: var(--bad-bg);
   color: var(--bad-ink);
 }
@@ -404,6 +408,92 @@ button {
   margin-top: 10px;
   white-space: pre-wrap;
   font-size: 0.88rem;
+}
+
+.info-box.rich {
+  white-space: normal;
+}
+
+.md-content {
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.md-content p {
+  margin: 0 0 8px;
+}
+
+.md-content p:last-child {
+  margin-bottom: 0;
+}
+
+.md-content h3,
+.md-content h4 {
+  margin: 10px 0 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.md-content h3:first-child,
+.md-content h4:first-child {
+  margin-top: 0;
+}
+
+.md-content ul,
+.md-content ol {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+
+.md-content ul:last-child,
+.md-content ol:last-child {
+  margin-bottom: 0;
+}
+
+.md-content li {
+  margin: 2px 0;
+}
+
+.md-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(15, 107, 71, 0.08);
+  color: var(--ink);
+}
+
+.md-table-wrap {
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.md-table-wrap:last-child {
+  margin-bottom: 0;
+}
+
+.md-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.md-content th,
+.md-content td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.md-content th {
+  background: #f4f8f6;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .stepper {
